@@ -1,0 +1,3 @@
+# Temporary root ignore during history import
+node_modules/
+.env
