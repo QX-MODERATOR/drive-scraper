@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Backend API</title>
+  <desc id="desc">Example response from the extraction endpoint</desc>
+  <rect width="1440" height="900" fill="#f8fafc"/>
+  <rect x="72" y="64" width="1296" height="772" rx="28" fill="#ffffff" stroke="#dbe3ef"/>
+  <rect x="72" y="64" width="1296" height="92" rx="28" fill="#0f172a"/>
+  <circle cx="126" cy="110" r="12" fill="#ef4444"/>
+  <circle cx="166" cy="110" r="12" fill="#f59e0b"/>
+  <circle cx="206" cy="110" r="12" fill="#22c55e"/>
+  <text x="104" y="248" fill="#102033" font-family="Inter, ui-sans-serif, system-ui" font-size="56" font-weight="800">Backend API</text>
+  <text x="108" y="306" fill="#475569" font-family="Inter, ui-sans-serif, system-ui" font-size="28">Example response from the extraction endpoint</text>
+  <rect x="108" y="380" width="820" height="72" rx="16" fill="#e0f2fe" stroke="#bae6fd"/>
+  <rect x="960" y="380" width="300" height="72" rx="16" fill="#0ea5e9"/>
+  <rect x="108" y="520" width="1150" height="58" rx="12" fill="#f1f5f9"/>
+  <rect x="108" y="602" width="1150" height="58" rx="12" fill="#f1f5f9"/>
+  <rect x="108" y="684" width="1150" height="58" rx="12" fill="#f1f5f9"/>
+  <text x="108" y="820" fill="#64748b" font-family="Inter, ui-sans-serif, system-ui" font-size="20">Placeholder screenshot: replace with live capture before publishing if desired. Asset: api-example.svg</text>
+</svg>

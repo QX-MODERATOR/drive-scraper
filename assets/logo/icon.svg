@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Drive Scraper icon">
+  <defs>
+    <linearGradient id="g" x1="34" y1="24" x2="216" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#0f172a"/>
+  <path d="M42 78c0-15.5 12.5-28 28-28h48c8.6 0 16.7 4 22 10.8L154 78h32c17.7 0 32 14.3 32 32v66c0 17.7-14.3 32-32 32H70c-15.5 0-28-12.5-28-28V78Z" fill="url(#g)"/>
+  <path d="M78 122h92M78 150h70M78 178h88" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.92"/>
+  <path d="M198 34l8 20 20 8-20 8-8 20-8-20-20-8 20-8 8-20Z" fill="#22c55e"/>
+</svg>

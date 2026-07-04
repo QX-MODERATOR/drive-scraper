@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-labelledby="title desc">
+  <title id="title">Drive Scraper repository banner</title>
+  <desc id="desc">A branded banner for the Drive Scraper monorepo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f172a"/>
+      <stop offset="0.5" stop-color="#164e63"/>
+      <stop offset="1" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="112" y1="90" x2="360" y2="370" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee"/>
+      <stop offset="0.55" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="480" fill="url(#bg)"/>
+  <circle cx="1080" cy="80" r="170" fill="#22c55e" opacity="0.16"/>
+  <circle cx="80" cy="440" r="210" fill="#38bdf8" opacity="0.14"/>
+  <g transform="translate(110 112)">
+    <path d="M0 68c0-22 18-40 40-40h78c12 0 23.3 5.7 30.8 15.2L172 72h92c25 0 46 20.6 46 46v92c0 25.4-20.6 46-46 46H40c-22 0-40-18-40-40V68Z" fill="url(#mark)"/>
+    <path d="M58 132h166M58 174h126M58 216h158" stroke="#fff" stroke-width="17" stroke-linecap="round" opacity="0.92"/>
+    <path d="M284 0l13 34 35 14-35 13-13 35-14-35-34-13 34-14 14-34Z" fill="#22c55e"/>
+  </g>
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="500" y="205" fill="#ffffff" font-size="76" font-weight="850">Drive Scraper</text>
+    <text x="505" y="260" fill="#dbeafe" font-size="30" font-weight="500">A production-ready monorepo for extracting Google Drive file metadata</text>
+    <text x="506" y="318" fill="#a7f3d0" font-size="24" font-weight="700">React • Express • TypeScript • Docker • CI</text>
+  </g>
+</svg>

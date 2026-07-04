@@ -32,7 +32,9 @@ export class PublicAccessForbiddenError extends Error {
 
 const WEB_APP_URL = process.env.APPS_SCRIPT_WEB_APP_URL;
 const APPS_SCRIPT_SECRET = process.env.APPS_SCRIPT_SECRET;
-const KEY_FILE_PATH = path.join(process.cwd(), "rock-arc-474018-a7-e1573eb95e22.json");
+const KEY_FILE_PATH =
+  process.env.GOOGLE_APPLICATION_CREDENTIALS ||
+  process.env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE;
 
 // Validate required environment variables at module load
 if (!WEB_APP_URL) {
@@ -45,7 +47,7 @@ if (!APPS_SCRIPT_SECRET) {
 /**
  * Get Google Auth credentials from file or environment variable
  * For production (Render), use GOOGLE_SERVICE_ACCOUNT_KEY environment variable
- * For local development, use the key file
+ * For local development, use a key file path from GOOGLE_APPLICATION_CREDENTIALS.
  */
 function getAuthCredentials(): { keyFile?: string; credentials?: any; scopes: string[] } {
   // Check if environment variable is set (for production on Render)
@@ -66,18 +68,17 @@ function getAuthCredentials(): { keyFile?: string; credentials?: any; scopes: st
     }
   }
   
-  // Fall back to key file (for local development only)
-  if (fs.existsSync(KEY_FILE_PATH)) {
+  // Fall back to a key file when explicitly configured for local development.
+  if (KEY_FILE_PATH && fs.existsSync(path.resolve(KEY_FILE_PATH))) {
     return {
-      keyFile: KEY_FILE_PATH,
+      keyFile: path.resolve(KEY_FILE_PATH),
       scopes: ["https://www.googleapis.com/auth/cloud-platform"],
     };
   }
   
   throw new Error(
     "Google Service Account credentials not found. " +
-    "Either set GOOGLE_SERVICE_ACCOUNT_KEY environment variable or place key file at: " +
-    KEY_FILE_PATH
+    "Set GOOGLE_SERVICE_ACCOUNT_KEY or GOOGLE_APPLICATION_CREDENTIALS."
   );
 }
 

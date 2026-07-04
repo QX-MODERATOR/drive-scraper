@@ -12,11 +12,10 @@ const app = express();
 // Disable X-Powered-By header for security
 app.disable("x-powered-by");
 
-// CORS configuration - restrict to allowed origins
-const allowedOrigins = [
-  "https://drive-scraper.vercel.app",
-  process.env.FRONTEND_URL,
-].filter(Boolean) as string[];
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 app.use(
   cors({
@@ -26,6 +25,10 @@ app.use(
 );
 
 app.use(json());
+
+app.get("/api/health", (_req: Request, res: Response) => {
+  res.status(200).json({ status: "ok" });
+});
 
 // Rate limiting for /api/extract endpoint
 const extractLimiter = rateLimit({
@@ -45,7 +48,7 @@ app.use("/api/extract", extractLimiter);
 app.use("/api", extractRouter);
 
 // Global error handler - sanitized output for production
-app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error("[INTERNAL ERROR]", err);
   res.status(500).json({
     error: {
