@@ -50,65 +50,56 @@ function request(options, postData = null) {
   });
 }
 
-async function listRepos() {
-  console.log("Listing repositories...");
-  let repos = [];
+async function listBranches(owner, repo) {
+  console.log(`Listing branches for ${owner}/${repo}...`);
+  let branches = [];
   let page = 1;
   while (true) {
     const res = await request({
-      path: `/user/repos?per_page=100&page=${page}`,
+      path: `/repos/${owner}/${repo}/branches?per_page=100&page=${page}`,
       method: 'GET'
     });
     if (res.statusCode !== 200) {
-      console.error("Failed to list repos:", res.statusCode, res.data);
+      console.error("Failed to list branches:", res.statusCode, res.data);
       break;
     }
     if (!res.data || res.data.length === 0) {
       break;
     }
-    repos = repos.concat(res.data);
+    branches = branches.concat(res.data);
     page++;
   }
-  return repos;
+  return branches;
 }
 
-async function createRepo(name) {
-  console.log(`Creating repository: ${name}...`);
-  const body = JSON.stringify({
-    name: name,
-    description: "Unified monorepo for the Drive Scraper project, containing both the frontend UI and the backend scraping service.",
-    private: false,
-    has_issues: true,
-    has_projects: true,
-    has_wiki: true
-  });
+async function deleteRef(owner, repo, ref) {
+  console.log(`Deleting ref refs/${ref} on ${owner}/${repo}...`);
+  // ref should be like heads/branch-name
+  const encodedRef = encodeURI(ref);
   const res = await request({
-    path: '/user/repos',
-    method: 'POST'
-  }, body);
-
-  if (res.statusCode === 201) {
-    console.log(`Successfully created repository: ${res.data.html_url}`);
-    return res.data;
-  } else {
-    console.error(`Failed to create repository ${name}:`, res.statusCode, res.data);
-    return null;
-  }
-}
-
-async function deleteRepo(owner, repo) {
-  console.log(`Deleting repository: ${owner}/${repo}...`);
-  const res = await request({
-    path: `/repos/${owner}/${repo}`,
+    path: `/repos/${owner}/${repo}/git/refs/${encodedRef}`,
     method: 'DELETE'
   });
 
   if (res.statusCode === 204) {
-    console.log(`Successfully deleted repository: ${owner}/${repo}`);
+    console.log(`Successfully deleted ref refs/${ref}`);
     return true;
   } else {
-    console.error(`Failed to delete repository ${owner}/${repo}:`, res.statusCode, res.data);
+    console.error(`Failed to delete ref refs/${ref}:`, res.statusCode, res.data);
     return false;
+  }
+}
+
+async function cleanBranches(owner, repo) {
+  const branches = await listBranches(owner, repo);
+  console.log(`Found ${branches.length} branches.`);
+  for (const branch of branches) {
+    if (branch.name === 'main') {
+      console.log(`Keeping branch: ${branch.name}`);
+      continue;
+    }
+    console.log(`Found branch to delete: ${branch.name}`);
+    await deleteRef(owner, repo, `heads/${branch.name}`);
   }
 }
 
@@ -117,28 +108,14 @@ const arg1 = process.argv[3];
 const arg2 = process.argv[4];
 
 async function main() {
-  if (action === 'list') {
-    const repos = await listRepos();
-    console.log(`Found ${repos.length} repositories total.`);
-    const matching = repos.filter(r => r.name.toLowerCase().includes('drive-scraper'));
-    console.log("Drive-scraper related repos:");
-    matching.forEach(r => {
-      console.log(`- Name: ${r.name}, HTML URL: ${r.html_url}, Private: ${r.private}, Owner: ${r.owner.login}`);
-    });
-  } else if (action === 'create') {
-    if (!arg1) {
-      console.error("Usage: node github-helper.js create <repo_name>");
-      process.exit(1);
-    }
-    await createRepo(arg1);
-  } else if (action === 'delete') {
+  if (action === 'clean-branches') {
     if (!arg1 || !arg2) {
-      console.error("Usage: node github-helper.js delete <owner> <repo_name>");
+      console.error("Usage: GITHUB_PAT=... node github-helper.js clean-branches <owner> <repo>");
       process.exit(1);
     }
-    await deleteRepo(arg1, arg2);
+    await cleanBranches(arg1, arg2);
   } else {
-    console.log("Commands: list, create <name>, delete <owner> <name>");
+    console.log("Helper CLI. Available actions: clean-branches <owner> <repo>");
   }
 }
 
